@@ -1,2 +1,2 @@
 # DexaPilot
-AI Plot Agent
+AI Pilot Agent
