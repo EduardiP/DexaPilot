@@ -8,7 +8,32 @@ import { evaluateBusiness, DEFAULT_MODEL } from "./evaluator.js";
 const PORT = Number(process.env.PORT) || 3000;
 const page = fs.readFileSync(new URL("./public/index.html", import.meta.url), "utf8");
 
+// Fjalekalimi i faqes: vendose te APP_PASSWORD. Pa te, faqja eshte e hapur.
+const PASSWORD = process.env.APP_PASSWORD || "";
+
+function authorized(req) {
+  if (!PASSWORD) return true;
+  const header = req.headers.authorization || "";
+  if (!header.startsWith("Basic ")) return false;
+  const decoded = Buffer.from(header.slice(6), "base64").toString("utf8");
+  const pass = decoded.slice(decoded.indexOf(":") + 1);
+  return pass === PASSWORD;
+}
+
 const server = http.createServer(async (req, res) => {
+  // Google dhe motoret e tjera te kerkimit mos e indeksojne faqen.
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+
+  if (req.method === "GET" && req.url === "/robots.txt") {
+    res.writeHead(200, { "Content-Type": "text/plain" });
+    return res.end("User-agent: *\nDisallow: /\n");
+  }
+
+  if (!authorized(req)) {
+    res.writeHead(401, { "WWW-Authenticate": 'Basic realm="DexaPilot"' });
+    return res.end("Duhet fjalekalimi");
+  }
+
   if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     return res.end(page.replace("{{MODEL}}", DEFAULT_MODEL));
