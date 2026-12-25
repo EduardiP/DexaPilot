@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DexaPilot - Vleresues biznesi</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#6b7280; --accent:#2f5bea; --border:#e3e6ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  form { display:flex; gap:10px; }
+  input { flex:1; padding:14px 16px; font-size:16px; border:1px solid var(--border); border-radius:10px; background:#fff; }
+  button { padding:14px 22px; font-size:16px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .status { margin:18px 0; color:var(--muted); }
+  .error { color:#b42318; }
+  article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px; margin-top:20px; line-height:1.6; }
+  article h2 { font-size:19px; margin-top:28px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  article h2:first-child { margin-top:0; }
+  .meta { color:var(--muted); font-size:14px; margin-top:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DexaPilot</h1>
+  <p class="sub">Jep linkun e nje biznesi. AI-ja e studion vete dhe tregon pikat pozitive, negative dhe parashikimin per te ardhmen. Modeli: <b>{{MODEL}}</b></p>
+
+  <form id="f">
+    <input id="url" type="url" placeholder="https://phronexus.com" required>
+    <button id="btn" type="submit">Vlereso</button>
+  </form>
+
+  <div id="status" class="status"></div>
+  <div id="out"></div>
+</main>
+
+<script>
+const f = document.getElementById("f");
+const btn = document.getElementById("btn");
+const statusEl = document.getElementById("status");
+const out = document.getElementById("out");
+
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const url = document.getElementById("url").value.trim();
+  btn.disabled = true;
+  out.innerHTML = "";
+  statusEl.className = "status";
+  statusEl.textContent = "AI-ja po studion biznesin dhe po kerkon ne internet... (1-5 minuta)";
+  try {
+    const r = await fetch("/api/evaluate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "Gabim i panjohur");
+    statusEl.textContent = "";
+    const art = document.createElement("article");
+    art.innerHTML = marked.parse(data.report) +
+      `<p class="meta">Modeli: ${data.model} · Koha: ${data.seconds}s</p>`;
+    art.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+    out.appendChild(art);
+  } catch (err) {
+    statusEl.className = "status error";
+    statusEl.textContent = "Gabim: " + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
