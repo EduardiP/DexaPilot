@@ -1,0 +1,17 @@
+{
+  "name": "dexapilot",
+  "version": "0.1.0",
+  "description": "DexaPilot - vleresues biznesi me AI: jep nje link dhe merr pikat pozitive, negative dhe parashikimin per te ardhmen.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "cli": "node cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "openai": "^6.0.0"
+  }
+}
