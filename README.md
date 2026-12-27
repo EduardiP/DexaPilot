@@ -12,7 +12,7 @@ Vlerësues biznesi me AI. Jep linkun e një biznesi dhe merr:
 ## Si funksionon
 
 1. **Serveri e lexon faqen** e biznesit vetë, pa AI: faqen kryesore dhe deri në 3 faqe të brendshme (about, pricing, features...).
-2. **Modeli i lirë** (`OPENAI_SUMMARY_MODEL`, parazgjedhja `gpt-5-mini`) e përmbledh objektivisht: çfarë ofron, për kë, si fiton para.
+2. **Modeli i lirë** (`OPENAI_SUMMARY_MODEL`, parazgjedhja `gpt-6-luna`) e përmbledh objektivisht: çfarë ofron, për kë, si fiton para.
 3. **Modeli kryesor** (`OPENAI_MODEL`, parazgjedhja `gpt-5`) bën analizën dhe parashikimin **vetëm me njohuritë e veta, pa kërkim në internet**.
 
 Nëse faqja nuk lexohet dot (p.sh. është ndërtuar vetëm me JavaScript), shkruaj një përshkrim të shkurtër te kutia **Përshkrimi**.
