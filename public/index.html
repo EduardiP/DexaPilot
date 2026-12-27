@@ -32,7 +32,7 @@
 <body>
 <main>
   <h1>DexaPilot</h1>
-  <p class="sub">Jep linkun e nje biznesi dhe merr <b>rrezikun e tij me te madh</b>. Faqja lexohet nga <b>{{SUMMARY_MODEL}}</b>, dhe analizen e ben <b>{{MODEL}}</b> vetem me njohurite e veta, pa kerkim ne internet.</p>
+  <p class="sub">Jep linkun e nje biznesi dhe merr <b>rrezikun e tij me te madh</b>. Faqja lexohet nga <b>{{SUMMARY_MODEL}}</b>, dhe analizen e ben <b>{{MODEL}}</b> vetem me njohurite e veta, pa kerkim ne internet. <a href="/parashikim">Testi 2: parashikim nga te dhenat &rarr;</a></p>
 
   <form id="f">
     <div class="row">
@@ -40,8 +40,7 @@
       <button id="btn" type="submit">Vlereso</button>
     </div>
     <textarea id="desc" rows="3" placeholder="Pershkrimi (opsional): perdore vetem nese faqja nuk lexohet dot"></textarea>
-    <textarea id="world" rows="5" placeholder="Te dhena per boten (opsionale): ngjit ketu te dhena te fresketa, pa perfundime"></textarea>
-  </form>
+      </form>
 
   <div id="status" class="status"></div>
   <div id="out"></div>
@@ -57,7 +56,6 @@ f.addEventListener("submit", async (e) => {
   e.preventDefault();
   const url = document.getElementById("url").value.trim();
   const description = document.getElementById("desc").value.trim();
-  const worldData = document.getElementById("world").value.trim();
   btn.disabled = true;
   out.innerHTML = "";
   statusEl.className = "status";
@@ -66,7 +64,7 @@ f.addEventListener("submit", async (e) => {
     const r = await fetch("/api/evaluate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url, description, worldData }),
+      body: JSON.stringify({ url, description }),
     });
     const data = await r.json();
     if (!r.ok) throw new Error(data.error || "Gabim i panjohur");
