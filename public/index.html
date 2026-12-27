@@ -40,6 +40,7 @@
       <button id="btn" type="submit">Vlereso</button>
     </div>
     <textarea id="desc" rows="3" placeholder="Pershkrimi (opsional): perdore vetem nese faqja nuk lexohet dot"></textarea>
+    <textarea id="world" rows="5" placeholder="Te dhena per boten (opsionale): ngjit ketu te dhena te fresketa, pa perfundime"></textarea>
   </form>
 
   <div id="status" class="status"></div>
@@ -56,6 +57,7 @@ f.addEventListener("submit", async (e) => {
   e.preventDefault();
   const url = document.getElementById("url").value.trim();
   const description = document.getElementById("desc").value.trim();
+  const worldData = document.getElementById("world").value.trim();
   btn.disabled = true;
   out.innerHTML = "";
   statusEl.className = "status";
@@ -64,7 +66,7 @@ f.addEventListener("submit", async (e) => {
     const r = await fetch("/api/evaluate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url, description }),
+      body: JSON.stringify({ url, description, worldData }),
     });
     const data = await r.json();
     if (!r.ok) throw new Error(data.error || "Gabim i panjohur");
