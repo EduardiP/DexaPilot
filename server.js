@@ -4,9 +4,11 @@ import "./env.js";
 import http from "node:http";
 import fs from "node:fs";
 import { evaluateBusiness, DEFAULT_MODEL, SUMMARY_MODEL } from "./evaluator.js";
+import { forecastFromData } from "./forecast.js";
 
 const PORT = Number(process.env.PORT) || 3000;
 const page = fs.readFileSync(new URL("./public/index.html", import.meta.url), "utf8");
+const forecastPage = fs.readFileSync(new URL("./public/parashikim.html", import.meta.url), "utf8");
 
 // Fjalekalimi i faqes: vendose te APP_PASSWORD. Pa te, faqja eshte e hapur.
 const PASSWORD = process.env.APP_PASSWORD || "";
@@ -39,6 +41,31 @@ const server = http.createServer(async (req, res) => {
     return res.end(page.replace("{{MODEL}}", DEFAULT_MODEL).replace("{{SUMMARY_MODEL}}", SUMMARY_MODEL));
   }
 
+  if (req.method === "GET" && req.url === "/parashikim") {
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    return res.end(forecastPage.replace("{{MODEL}}", DEFAULT_MODEL));
+  }
+
+  if (req.method === "POST" && req.url === "/api/forecast") {
+    let body = "";
+    req.on("data", (chunk) => {
+      body += chunk;
+      if (body.length > 100_000) req.destroy();
+    });
+    req.on("end", async () => {
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      try {
+        const { data = "" } = JSON.parse(body || "{}");
+        const result = await forecastFromData(String(data).slice(0, 60000));
+        res.end(JSON.stringify(result));
+      } catch (err) {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
+    return;
+  }
+
   if (req.method === "POST" && req.url === "/api/evaluate") {
     let body = "";
     req.on("data", (chunk) => {
@@ -48,11 +75,8 @@ const server = http.createServer(async (req, res) => {
     req.on("end", async () => {
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       try {
-        const { url, description = "", worldData = "" } = JSON.parse(body || "{}");
-        const result = await evaluateBusiness(url, {
-          description: String(description).slice(0, 5000),
-          worldData: String(worldData).slice(0, 20000),
-        });
+        const { url, description = "" } = JSON.parse(body || "{}");
+        const result = await evaluateBusiness(url, { description: String(description).slice(0, 5000) });
         res.end(JSON.stringify(result));
       } catch (err) {
         res.statusCode = 400;
