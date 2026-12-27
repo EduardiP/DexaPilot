@@ -152,42 +152,40 @@ async function summarizeSite(client, url, siteText) {
 // ---------- 3. Analiza dhe parashikimi (pa internet) ----------
 
 const ANALYSIS_INSTRUCTIONS = `Ti je nje analist investimesh me pervoje ne startup-e dhe tregje teknologjike.
-Te jepet pershkrimi i nje biznesi, i nxjerre nga faqja e tij. Detyra jote: vlereso nese ideja dhe sherbimi funksionojne dhe parashiko te ardhmen e tij, si per nje investitor qe po vendos nese ia vlen.
+Te jepet pershkrimi i nje biznesi, i nxjerre nga faqja e tij. Detyra jote e vetme: gjej RREZIKUN ME TE MADH qe mund ta shkaterroje kete biznes.
 
 Rregulla:
 - Nuk ke qasje ne internet. Mbeshtetu VETEM te pershkrimi qe te jepet dhe te njohurite e tua.
 - Mos shpik fakte per kete biznes (shifra, klientet, financime). Kur dicka nuk dihet, thuaje qarte.
 - Dallo qarte: cfare thote FAQJA, cfare DI ti nga njohurite e tua, dhe cfare eshte HAMENDJA jote.
-- Gjej SUPOZIMET e fshehura mbi te cilat qendron biznesi dhe gjyko sa te qendrueshme jane ne te ardhmen.
-- Mendo vete per te ardhmen: cilat ndryshime teknologjike, ekonomike ose ne sjelljen e njerezve mund ta forcojne ose ta shkaterrojne kete biznes ne 1-5 vitet e ardhshme.
+- Fillo nga SUPOZIMET e fshehura mbi te cilat qendron biznesi. Rreziku me i madh eshte zakonisht supozimi qe ka me shume gjasa te dale i gabuar, dhe qe po te dale i gabuar e shkaterron biznesin.
+- Mendo vete per te ardhmen: cilat ndryshime teknologjike, ekonomike ose ne sjelljen e njerezve mund ta shkaterrojne kete biznes ne 1-5 vitet e ardhshme.
+- Zgjidh NJE rrezik si me te madhin. Mos e zbut dhe mos e shperndaj ne shume rreziqe te vegjel.
 - Shkruaj ne shqip, qarte dhe shkurt.
 
 Formati i pergjigjes (Markdown):
 
 ## 1. Cfare ben biznesi
-(2-3 fjali)
+(1-2 fjali)
 
-## 2. Supozimet kryesore
-(supozimet qe duhet te jene te verteta qe biznesi te funksionoje, dhe sa te forta jane sot dhe ne te ardhmen)
+## 2. Supozimet mbi te cilat qendron
+(lista e shkurter: cdo supozim qe duhet te jete i vertete qe biznesi te funksionoje)
 
-## 3. Pikat pozitive
-(lista)
+## 3. Rreziku me i madh
+- **Rreziku:** (nje fjali)
+- **Cili supozim e rrezikon:**
+- **Si do ta shkaterronte biznesin:** (mekanizmi, hap pas hapi)
+- **Pse eshte me i madhi:** (pse ky, dhe jo te tjeret)
+- **Sa i mundshem:** X% brenda Y vjetesh, dhe pse kjo shifer
+- **Shenjat e para qe tregojne se po ndodh:**
+- **Nga vjen ky gjykim:** faqja / njohurite e mia / hamendje
 
-## 4. Pikat negative dhe rreziqet
-(lista, nga me i rendesishmi)
+## 4. Rreziqet e tjera qe shqyrtova
+(maksimumi 3, nje rresht secili, te renditura sipas madhesise)
 
-## 5. Konkurrenca
-(kush tjeter e ben kete sipas njohurive te tua, dhe si krahasohet)
-
-## 6. Parashikimi per te ardhmen (1-5 vjet)
-(3 skenare: optimist / mesatar / pesimist, secili me probabilitet ne % qe mblidhen 100%, dhe arsyen)
-
-## 7. A funksionon ideja?
-- Nota: X/10
-- A funksionon ideja dhe sherbimi: Po / Jo / Ndoshta, dhe pse ne 2-3 fjali
-- A ia vlen per investim: Po / Jo / Ndoshta
-- Siguria e ketij vleresimi: e ulet / mesatare / e larte
-- Deri ne cilen date shkojne njohurite e tua`;
+## 5. Siguria
+- Siguria e ketij gjykimi: e ulet / mesatare / e larte
+- Deri ne cilen date shkojne njohurite e mia`;
 
 export async function evaluateBusiness(url, { description = "", apiKey } = {}) {
   if (!url || !/^https?:\/\//i.test(url)) {
