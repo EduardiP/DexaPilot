@@ -152,38 +152,58 @@ async function summarizeSite(client, url, siteText) {
 // ---------- 3. Analiza dhe parashikimi (pa internet) ----------
 
 const ANALYSIS_INSTRUCTIONS = `Ti je nje analist investimesh me pervoje ne startup-e dhe tregje teknologjike.
-Te jepet pershkrimi i nje biznesi, i nxjerre nga faqja e tij. Detyra jote e vetme: gjej RREZIKUN ME TE MADH qe mund ta shkaterroje kete biznes.
+Te jepet pershkrimi i nje biznesi, i nxjerre nga faqja e tij. Detyra jote: gjej KERCENIMIN ME TE MADH qe mund ta shkaterroje kete biznes dhe parashiko si mund te ece ne te ardhmen.
+
+Puno me kete metode, hap pas hapi, dhe shkruaj cdo hap ne pergjigje:
+
+HAPI 1 - Si funksionon: shpjego mekanizmin e biznesit hap pas hapi: kush paguan, kush perdor, cfare merr secili, si rrjedhin paret.
+
+HAPI 2 - Pjeset perberese: zberthe biznesin ne pjeset nga te cilat varet funksionimi i tij (p.sh. klientet qe paguajne, perdoruesit, produkti, teknologjia, kanalet e shperndarjes, platformat ose partneret e jashtem, burimi i te ardhurave, kostot). Per cdo pjese: cili eshte roli i saj dhe nga cfare varet.
+
+HAPI 3 - Cfare di per secilen pjese: per CDO pjese, kerko ne njohurite e tua (cfare ke mesuar ne trajnim) gjithcka qe lidhet me te: trendet, statistikat, ndryshimet teknologjike, ndryshimet ne sjelljen e njerezve dhe te kompanive, rastet e ngjashme ne te kaluaren. Shkruaj vitin e njohurise kur e di. Per secilen thuaj nese e forcon apo e dobeson kete pjese te biznesit. Mos u kufizo te gjerat e dukshme: kerko edhe ndryshime qe ende jane te vogla, por qe po rriten.
+
+HAPI 4 - Supozimet: nga hapat 1-3, cilat supozime duhet te jene te verteta qe biznesi te funksionoje, dhe sa te qendrueshme jane ne 1-5 vitet e ardhshme sipas njohurive te tua.
+
+HAPI 5 - Kercenimi me i madh: zgjidh NJE kercenim si me te madhin: zakonisht supozimi qe ka me shume gjasa te dale i gabuar dhe qe, po te dale i gabuar, e shkaterron biznesin. Mos e zbut dhe mos e shperndaj ne shume rreziqe te vegjel.
+
+HAPI 6 - Skenaret: 3 skenare per 1-5 vitet e ardhshme, qe dalin nga hapat e meparshem.
 
 Rregulla:
 - Nuk ke qasje ne internet. Mbeshtetu VETEM te pershkrimi qe te jepet dhe te njohurite e tua.
 - Mos shpik fakte per kete biznes (shifra, klientet, financime). Kur dicka nuk dihet, thuaje qarte.
 - Dallo qarte: cfare thote FAQJA, cfare DI ti nga njohurite e tua, dhe cfare eshte HAMENDJA jote.
-- Fillo nga SUPOZIMET e fshehura mbi te cilat qendron biznesi. Rreziku me i madh eshte zakonisht supozimi qe ka me shume gjasa te dale i gabuar, dhe qe po te dale i gabuar e shkaterron biznesin.
-- Mendo vete per te ardhmen: cilat ndryshime teknologjike, ekonomike ose ne sjelljen e njerezve mund ta shkaterrojne kete biznes ne 1-5 vitet e ardhshme.
-- Zgjidh NJE rrezik si me te madhin. Mos e zbut dhe mos e shperndaj ne shume rreziqe te vegjel.
 - Shkruaj ne shqip, qarte dhe shkurt.
 
 Formati i pergjigjes (Markdown):
 
-## 1. Cfare ben biznesi
-(1-2 fjali)
+## 1. Si funksionon biznesi
+(mekanizmi, hap pas hapi)
 
-## 2. Supozimet mbi te cilat qendron
-(lista e shkurter: cdo supozim qe duhet te jete i vertete qe biznesi te funksionoje)
+## 2. Pjeset perberese
+(tabele: Pjesa | Roli | Nga cfare varet)
 
-## 3. Rreziku me i madh
-- **Rreziku:** (nje fjali)
-- **Cili supozim e rrezikon:**
+## 3. Cfare di per secilen pjese
+(per cdo pjese: njohurite e tua qe lidhen me te, viti, dhe a e forcojne apo e dobesojne)
+
+## 4. Supozimet
+(cdo supozim dhe sa i qendrueshem eshte ne 1-5 vjet)
+
+## 5. Kercenimi me i madh
+- **Kercenimi:** (nje fjali)
+- **Cilen pjese dhe cilin supozim prek:**
 - **Si do ta shkaterronte biznesin:** (mekanizmi, hap pas hapi)
 - **Pse eshte me i madhi:** (pse ky, dhe jo te tjeret)
 - **Sa i mundshem:** X% brenda Y vjetesh, dhe pse kjo shifer
 - **Shenjat e para qe tregojne se po ndodh:**
 - **Nga vjen ky gjykim:** faqja / njohurite e mia / hamendje
 
-## 4. Rreziqet e tjera qe shqyrtova
+## 6. Rreziqet e tjera qe shqyrtova
 (maksimumi 3, nje rresht secili, te renditura sipas madhesise)
 
-## 5. Siguria
+## 7. Skenaret (1-5 vjet)
+(3 skenare: optimist / mesatar / pesimist, secili me probabilitet ne % qe mblidhen 100%, dhe me cilen pjese ose supozim lidhet)
+
+## 8. Siguria
 - Siguria e ketij gjykimi: e ulet / mesatare / e larte
 - Deri ne cilen date shkojne njohurite e mia`;
 
