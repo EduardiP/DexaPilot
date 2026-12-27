@@ -13,7 +13,11 @@
   main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
   h1 { margin: 0 0 4px; font-size: 28px; }
   .sub { color: var(--muted); margin: 0 0 28px; }
-  form { display:flex; gap:10px; }
+  form { display:flex; flex-direction:column; gap:10px; }
+  .row { display:flex; gap:10px; }
+  textarea { width:100%; padding:12px 16px; font-size:15px; font-family:inherit; border:1px solid var(--border); border-radius:10px; background:#fff; resize:vertical; }
+  details { margin-top:20px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 28px; }
+  summary { cursor:pointer; font-weight:600; }
   input { flex:1; padding:14px 16px; font-size:16px; border:1px solid var(--border); border-radius:10px; background:#fff; }
   button { padding:14px 22px; font-size:16px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
   button:disabled { opacity:.6; cursor:wait; }
@@ -28,11 +32,14 @@
 <body>
 <main>
   <h1>DexaPilot</h1>
-  <p class="sub">Jep linkun e nje biznesi. AI-ja e studion vete dhe tregon pikat pozitive, negative dhe parashikimin per te ardhmen. Modeli: <b>{{MODEL}}</b></p>
+  <p class="sub">Jep linkun e nje biznesi. Faqja lexohet nga <b>{{SUMMARY_MODEL}}</b>, dhe analizen e ben <b>{{MODEL}}</b> vetem me njohurite e veta, pa kerkim ne internet.</p>
 
   <form id="f">
-    <input id="url" type="url" placeholder="https://phronexus.com" required>
-    <button id="btn" type="submit">Vlereso</button>
+    <div class="row">
+      <input id="url" type="url" placeholder="https://phronexus.com" required>
+      <button id="btn" type="submit">Vlereso</button>
+    </div>
+    <textarea id="desc" rows="3" placeholder="Pershkrimi (opsional): perdore vetem nese faqja nuk lexohet dot"></textarea>
   </form>
 
   <div id="status" class="status"></div>
@@ -48,22 +55,30 @@ const out = document.getElementById("out");
 f.addEventListener("submit", async (e) => {
   e.preventDefault();
   const url = document.getElementById("url").value.trim();
+  const description = document.getElementById("desc").value.trim();
   btn.disabled = true;
   out.innerHTML = "";
   statusEl.className = "status";
-  statusEl.textContent = "AI-ja po studion biznesin dhe po kerkon ne internet... (1-5 minuta)";
+  statusEl.textContent = "Po lexohet faqja dhe po behet analiza... (1-4 minuta)";
   try {
     const r = await fetch("/api/evaluate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url }),
+      body: JSON.stringify({ url, description }),
     });
     const data = await r.json();
     if (!r.ok) throw new Error(data.error || "Gabim i panjohur");
     statusEl.textContent = "";
+
+    const read = document.createElement("details");
+    read.innerHTML = `<summary>Si e kuptoi faqen (${data.summaryModel})</summary>` +
+      marked.parse(data.summary) +
+      `<p class="meta">Faqet e lexuara: ${data.pagesRead.join(", ") || "asnje"}</p>`;
+    out.appendChild(read);
+
     const art = document.createElement("article");
     art.innerHTML = marked.parse(data.report) +
-      `<p class="meta">Modeli: ${data.model} · Koha: ${data.seconds}s</p>`;
+      `<p class="meta">Analiza: ${data.model} · pa kerkim ne internet · Koha: ${data.seconds}s</p>`;
     art.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
     out.appendChild(art);
   } catch (err) {
