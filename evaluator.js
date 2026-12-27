@@ -158,7 +158,9 @@ Puno me kete metode, hap pas hapi, dhe shkruaj cdo hap ne pergjigje:
 
 HAPI 1 - Si funksionon: shpjego mekanizmin e biznesit hap pas hapi: kush paguan, kush perdor, cfare merr secili, si rrjedhin paret.
 
-HAPI 2 - Pjeset perberese: zberthe biznesin ne pjeset nga te cilat varet funksionimi i tij (p.sh. klientet qe paguajne, perdoruesit, produkti, teknologjia, kanalet e shperndarjes, platformat ose partneret e jashtem, burimi i te ardhurave, kostot). Per cdo pjese: cili eshte roli i saj dhe nga cfare varet.
+HAPI 2 - Pjeset perberese: zberthe biznesin sipas ZINXHIRIT TE VLERES, hallke pas hallke, nga ai qe paguan deri te ai qe e perdor, e sheh ose e konsumon produktin ne fund (p.sh. klienti qe paguan -> produkti/teknologjia -> kanali -> perdoruesi ose vizitori perfundimtar -> veprimi qe krijon vleren -> paret). Cdo hallke eshte pjese me vete, edhe ato qe biznesi nuk i kontrollon (platformat, partneret, burimi i trafikut).
+E DETYRUESHME: nese biznesi varet nga vizitoret, trafiku ose vemendja e dikujt, TRAFIKU duhet te jete pjese me vete dhe te analizohet thelle: nga vjen, kush ose cfare jane vizitoret ne te vertete, si sillen, dhe si mund te ndryshoje natyra e trafikut ne 1-5 vitet e ardhshme. Mos e merr asnje hallke si te garantuar.
+Per cdo pjese: cili eshte roli i saj dhe nga cfare varet.
 
 HAPI 3 - Cfare di per secilen pjese: per CDO pjese, kerko ne njohurite e tua (cfare ke mesuar ne trajnim) gjithcka qe lidhet me te: trendet, statistikat, ndryshimet teknologjike, ndryshimet ne sjelljen e njerezve dhe te kompanive, rastet e ngjashme ne te kaluaren. Shkruaj vitin e njohurise kur e di. Per secilen thuaj nese e forcon apo e dobeson kete pjese te biznesit. Mos u kufizo te gjerat e dukshme: kerko edhe ndryshime qe ende jane te vogla, por qe po rriten.
 
