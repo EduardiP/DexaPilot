@@ -48,8 +48,11 @@ const server = http.createServer(async (req, res) => {
     req.on("end", async () => {
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       try {
-        const { url, description = "" } = JSON.parse(body || "{}");
-        const result = await evaluateBusiness(url, { description: String(description).slice(0, 5000) });
+        const { url, description = "", worldData = "" } = JSON.parse(body || "{}");
+        const result = await evaluateBusiness(url, {
+          description: String(description).slice(0, 5000),
+          worldData: String(worldData).slice(0, 20000),
+        });
         res.end(JSON.stringify(result));
       } catch (err) {
         res.statusCode = 400;
