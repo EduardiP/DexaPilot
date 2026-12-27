@@ -3,7 +3,7 @@
 // Si funksionon:
 //   1. Serveri e lexon vete faqen e biznesit (pa AI): faqja kryesore + disa
 //      faqe te brendshme (about, pricing, features...). Asnje kerkim tjeter.
-//   2. Nje model i lire (OPENAI_SUMMARY_MODEL, parazgjedhja gpt-5-mini) e
+//   2. Nje model i lire (OPENAI_SUMMARY_MODEL, parazgjedhja gpt-6-luna) e
 //      permbledh objektivisht: cfare ben biznesi, per ke, si fiton para.
 //   3. Modeli kryesor (OPENAI_MODEL, parazgjedhja gpt-5) ben analizen dhe
 //      parashikimin VETEM me njohurite e veta. Pa kerkim ne internet.
@@ -15,7 +15,7 @@
 import OpenAI from "openai";
 
 export const DEFAULT_MODEL = process.env.OPENAI_MODEL || "gpt-5";
-export const SUMMARY_MODEL = process.env.OPENAI_SUMMARY_MODEL || "gpt-5-mini";
+export const SUMMARY_MODEL = process.env.OPENAI_SUMMARY_MODEL || "gpt-6-luna";
 
 const MAX_PAGE_CHARS = 12000;
 const MAX_TOTAL_CHARS = 30000;
