@@ -5,7 +5,7 @@
 //      faqe te brendshme (about, pricing, features...). Asnje kerkim tjeter.
 //   2. Nje model i lire (OPENAI_SUMMARY_MODEL, parazgjedhja gpt-6-luna) e
 //      permbledh objektivisht: cfare ben biznesi, per ke, si fiton para.
-//   3. Modeli kryesor (OPENAI_MODEL, parazgjedhja gpt-5) ben analizen dhe
+//   3. Modeli kryesor (OPENAI_MODEL, parazgjedhja gpt-5.4) ben analizen dhe
 //      parashikimin VETEM me njohurite e veta. Pa kerkim ne internet.
 //
 // E RENDESISHME: prompti eshte "i verber". Nuk i jepet modelit asnje ide
@@ -14,7 +14,7 @@
 
 import OpenAI from "openai";
 
-export const DEFAULT_MODEL = process.env.OPENAI_MODEL || "gpt-5";
+export const DEFAULT_MODEL = process.env.OPENAI_MODEL || "gpt-5.4";
 export const SUMMARY_MODEL = process.env.OPENAI_SUMMARY_MODEL || "gpt-6-luna";
 
 const MAX_PAGE_CHARS = 12000;
