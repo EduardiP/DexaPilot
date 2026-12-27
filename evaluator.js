@@ -209,7 +209,7 @@ Formati i pergjigjes (Markdown):
 - Siguria e ketij gjykimi: e ulet / mesatare / e larte
 - Deri ne cilen date shkojne njohurite e mia`;
 
-export async function evaluateBusiness(url, { description = "", apiKey } = {}) {
+export async function evaluateBusiness(url, { description = "", worldData = "", apiKey } = {}) {
   if (!url || !/^https?:\/\//i.test(url)) {
     throw new Error("Jep nje link te plote qe fillon me http:// ose https://");
   }
@@ -239,7 +239,12 @@ export async function evaluateBusiness(url, { description = "", apiKey } = {}) {
   const response = await client.responses.create({
     model: DEFAULT_MODEL,
     instructions: ANALYSIS_INSTRUCTIONS,
-    input: `Linku i biznesit: ${url}\n\nPershkrimi i biznesit (nga faqja e tij):\n${summary}`,
+    input:
+      `Linku i biznesit: ${url}\n\nPershkrimi i biznesit (nga faqja e tij):\n${summary}` +
+      (worldData.trim()
+        ? `\n\n=== TE DHENA TE FRESKETA PER BOTEN (pas dates se njohurive te tua) ===\n` +
+          `Perdori ne HAPI 3 bashke me njohurite e tua. Shkruaj "TE DHENAT" kur mbeshtetesh tek to.\n${worldData.trim()}`
+        : ""),
     reasoning: { effort: "high" },
   });
 
@@ -250,6 +255,7 @@ export async function evaluateBusiness(url, { description = "", apiKey } = {}) {
     pagesRead: site.pages,
     summary,
     report: response.output_text || "(Modeli nuk ktheu tekst.)",
+    worldDataUsed: Boolean(worldData.trim()),
     seconds: Math.round((Date.now() - started) / 1000),
   };
 }
