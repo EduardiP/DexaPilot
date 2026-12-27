@@ -3,7 +3,7 @@
 import "./env.js";
 import http from "node:http";
 import fs from "node:fs";
-import { evaluateBusiness, DEFAULT_MODEL } from "./evaluator.js";
+import { evaluateBusiness, DEFAULT_MODEL, SUMMARY_MODEL } from "./evaluator.js";
 
 const PORT = Number(process.env.PORT) || 3000;
 const page = fs.readFileSync(new URL("./public/index.html", import.meta.url), "utf8");
@@ -36,7 +36,7 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    return res.end(page.replace("{{MODEL}}", DEFAULT_MODEL));
+    return res.end(page.replace("{{MODEL}}", DEFAULT_MODEL).replace("{{SUMMARY_MODEL}}", SUMMARY_MODEL));
   }
 
   if (req.method === "POST" && req.url === "/api/evaluate") {
@@ -48,8 +48,8 @@ const server = http.createServer(async (req, res) => {
     req.on("end", async () => {
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       try {
-        const { url } = JSON.parse(body || "{}");
-        const result = await evaluateBusiness(url);
+        const { url, description = "" } = JSON.parse(body || "{}");
+        const result = await evaluateBusiness(url, { description: String(description).slice(0, 5000) });
         res.end(JSON.stringify(result));
       } catch (err) {
         res.statusCode = 400;
@@ -64,5 +64,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`DexaPilot po punon: http://localhost:${PORT}  (modeli: ${DEFAULT_MODEL})`);
+  console.log(`DexaPilot po punon: http://localhost:${PORT}  (analiza: ${DEFAULT_MODEL}, leximi: ${SUMMARY_MODEL})`);
 });
